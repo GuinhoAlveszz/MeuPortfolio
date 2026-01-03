@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hugo Fernandes | Portfólio Profissional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --primary: #3b82f6; /* Azul Tech */
+            --accent: #8b5cf6; /* Roxo */
+            --text-light: #f1f5f9;
+            --text-gray: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header / Hero Section */
+        header {
+            min-height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 100px 0 40px 0;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin-bottom: 20px;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+            background-color: #333; /* Cor caso a foto não carregue */
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: var(--primary);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        .btn-download {
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Seções Gerais */
+        section {
+            padding: 20px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Grid de Experiência e Formação */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .card .date {
+            font-size: 0.9rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card ul {
+            list-style-position: inside;
+            color: var(--text-gray);
+        }
+
+        /* Skills */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            background-color: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+            border: 1px solid var(--primary);
+        }
+
+        /* Design Gráfico Section */
+        .design-section {
+            background-color: rgba(139, 92, 246, 0.05); /* Leve fundo roxo */
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        /* Contato / Footer */
+        footer {
+            background-color: var(--card-bg);
+            padding: 50px 0;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover {
+            color: var(--primary);
+        }
+
+        /* Responsividade (Mobile) */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .profile-img { width: 150px; height: 150px; }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <img src="PERFIL.png" alt="Foto de Hugo Fernandes" class="profile-img">
+            
+            <h1>Olá, eu sou <span>Hugo Fernandes</span></h1>
+            <p class="subtitle">Técnico em Informática para Internet & Suporte Técnico</p>
+            
+            <p style="max-width: 600px; margin: 0 auto 30px auto; color: var(--text-gray);">
+                Estudante do IFAL e atualmente sou Estagiário em Suporte Técnico na ASC. Foco em atendimento remoto, resolução de problemas e desenvolvimento web.
+            </p>
+
+            <a href="portfolio(site).pdf" download="Portfolio_Hugo_Fernandes.pdf" class="btn-download">
+                <i class="fa-solid fa-file-pdf"></i> Baixar Portfólio em PDF
+            </a>
+        </div>
+    </header>
+
+    <section id="experiencia" class="container">
+        <h2 class="section-title">Experiência Profissional</h2>
+        <div class="grid-cards">
+            <div class="card">
+                <h3><i class="fa-solid fa-headset"></i> Estagiário em Suporte Técnico</h3>
+                <span class="date">ASC (Acesse Seu Condomínio) | Atual</span>
+                <ul>
+                    <li>Atendimento remoto a usuários e suporte técnico.</li>
+                    <li>Orientação de uso do sistema.</li>
+                    <li>Registro e acompanhamento de chamados.</li>
+                    <li>Comunicação clara e objetiva com clientes.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-clipboard-check"></i> Administrativo</h3>
+                <span class="date">Eletrônica Oliveira | 2022 - 2024</span>
+                <ul>
+                    <li>Atividades administrativas e atendimento ao público.</li>
+                    <li>Geração e acompanhamento de Ordens de Serviço (O.S.).</li>
+                    <li>Organização de demandas e registros internos.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="formacao" style="background-color: #162035;">
+        <div class="container">
+            <h2 class="section-title">Formação Acadêmica</h2>
+            <div class="card" style="border-left-color: var(--accent);">
+                <h3><i class="fa-solid fa-graduation-cap"></i> Técnico em Informática para Internet</h3>
+                <span class="date">Instituto Federal de Alagoas (IFAL) | Em andamento</span>
+                <p style="color: var(--text-gray); margin-bottom: 10px;">Disciplinas de destaque:</p>
+                <div class="skills-container" style="justify-content: flex-start;">
+                    <span class="skill-tag">Programação Web I</span>
+                    <span class="skill-tag">Banco de Dados</span>
+                    <span class="skill-tag">Redes de Computadores</span>
+                    <span class="skill-tag">POO (Java/Python)</span>
+                    <span class="skill-tag">Montagem e Manutenção</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">Habilidades & Extras</h2>
+        
+        <div class="grid-cards">
+            <div class="card">
+                <h3><i class="fa-solid fa-code"></i> Competências Técnicas</h3>
+                <div class="skills-container" style="justify-content: flex-start; margin-top: 15px;">
+                    <span class="skill-tag">HTML/CSS</span>
+                    <span class="skill-tag">Suporte Remoto</span>
+                    <span class="skill-tag">Sistemas Operacionais</span>
+                    <span class="skill-tag">Gestão de Chamados</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3><i class="fa-solid fa-users"></i> Habilidades Pessoais</h3>
+                <ul>
+                    <li>Comunicação profissional e clara.</li>
+                    <li>Facilidade de aprendizado.</li>
+                    <li>Organização administrativa.</li>
+                    <li>Foco no sucesso do cliente.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="design-section">
+            <h3><i class="fa-solid fa-pen-nib"></i> Design Gráfico (Canva)</h3>
+            <p style="color: var(--text-gray); margin-top: 10px;">
+                Atuo como entusiasta criando materiais visuais funcionais, layouts para portfólios, artes para redes sociais e organização visual de informações.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="margin-bottom: 30px;">Vamos conversar?</h2>
+            <div class="contact-links">
+                <a href="mailto:hugoalvesestudo@gmail.com" class="contact-item">
+                    <i class="fa-solid fa-envelope"></i> hugoalvesestudo@gmail.com
+                </a>
+                <a href="https://wa.me/5582994165240" target="_blank" class="contact-item">
+                    <i class="fa-brands fa-whatsapp"></i> (82) 9 9416-5240
+                </a>
+            </div>
+            <p style="color: #64748b; font-size: 0.9rem; margin-top: 40px;">
+                &copy; 2026 Hugo Fernandes. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

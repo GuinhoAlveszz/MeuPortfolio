@@ -26,10 +26,24 @@ p,li,.meta{color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{padding:10px 20px;border-radius:8px;border:1px solid var(--blue);text-decoration:none;font-weight:600}
 .btn.main{background:var(--blue);color:var(--on-blue)}
+:root{--glow:rgba(29,78,216,.35)}
+@media (prefers-color-scheme:dark){:root{--glow:rgba(96,165,250,.35)}}
+.btn,nav a,header img{transition:box-shadow .3s,transform .3s,background .3s,color .3s}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 0 22px var(--glow),0 0 6px var(--glow)}
+nav a{padding:4px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{color:var(--text);background:var(--glow);box-shadow:0 0 16px var(--glow)}
+header img:hover{box-shadow:0 0 38px var(--glow),0 0 12px var(--glow);transform:scale(1.03)}
+.box{position:relative;overflow:hidden;transition:border-color .3s,box-shadow .3s}
+.box::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),var(--glow),transparent 70%)}
+.box:hover{border-color:var(--blue);box-shadow:0 0 24px var(--glow)}
+.box:hover::before{opacity:1}
+.box>*{position:relative}
+.item{padding:14px 16px;margin:0 -16px 14px;border-radius:10px;transition:background .3s,box-shadow .3s}
+.item:hover{background:var(--surface);box-shadow:0 0 26px var(--glow)}
+@media (prefers-reduced-motion:reduce){.btn,nav a,header img,.box,.item{transition:none}.btn:hover,header img:hover{transform:none}}
 section{padding:40px 0;border-top:1px solid var(--line)}
 h2{font-size:1.6rem;margin-bottom:24px}
 h3{font-size:1.1rem}
-.item{margin-bottom:28px}
 ul{padding-left:20px;margin-top:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
@@ -103,7 +117,7 @@ footer{padding:32px 0;color:var(--muted);border-top:1px solid var(--line);font-s
   <div class="item"><h3>Técnico em Informática para Internet</h3><div class="meta">IFAL, Campus Rio Largo. Concluído (1.400 h).</div></div>
   <div class="item"><h3>Técnico em Segurança do Trabalho (EAD)</h3><div class="meta">IFSULDEMINAS, Campus Pouso Alegre. Em andamento (2 de 3).</div></div>
   <div class="item"><h3>Aprendizagem Profissional em Administração</h3><div class="meta">CIEE / PSCOM TV Pajuçara, 2026 a 2028.</div></div>
-  <div><h3>Curso Profissionalizante em Informática</h3><div class="meta">JD Informática, concluído em 2021.</div></div>
+  <div class="item"><h3>Curso Profissionalizante em Informática</h3><div class="meta">JD Informática, concluído em 2021.</div></div>
 </section>
 
 <section id="contato">
@@ -118,5 +132,14 @@ footer{padding:32px 0;color:var(--muted);border-top:1px solid var(--line);font-s
 
 <footer>© 2026 Hugo Fernandes</footer>
 </div>
+<script>
+document.querySelectorAll('.box').forEach(function(b){
+  b.addEventListener('pointermove',function(e){
+    var r=b.getBoundingClientRect();
+    b.style.setProperty('--x',(e.clientX-r.left)+'px');
+    b.style.setProperty('--y',(e.clientY-r.top)+'px');
+  });
+});
+</script>
 </body>
 </html>
